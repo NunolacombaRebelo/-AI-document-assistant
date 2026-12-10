@@ -1,0 +1,135 @@
+# Build context is the repository root (see compose.yaml build context).
+# Keep images small and reproducible; exclude everything that is not needed
+# to build the api or frontend services.
+
+# --- VCS / local state -----------------------------------------------------
+.git/
+.gitignore
+.github/
+
+# --- Python / uv (reinstalled from uv.lock inside the image) ---------------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# --- Environment / secrets (NEVER bake into images) ------------------------
+.env
+.env.*
+*.pem
+*.key
+
+# --- Runtime data (mounted as a volume, not baked in) ----------------------
+.data/
+data/
+chroma/
+vector-store/
+uploads/
+documents/
+*.pdf
+*.docx
+
+# --- Tests, docs, agent config (not needed in runtime images) --------------
+# NOTE: README.md is intentionally NOT excluded — the Dockerfiles copy it because
+# pyproject.toml declares it as the package readme and uv needs it to build.
+tests/
+docs/
+.kilo/
+.kilocode/
+AGENTS.md
+kilo.jsonc
+
+# --- Editors / OS ----------------------------------------------------------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Release exclusions ----------------------------------------------------
+# Apply build-context exclusions at all depths.
+**/.env
+**/.env.*
+!**/.env.example
+**/.envrc
+**/.envrc.*
+**/*.pem
+**/*.key
+**/*.pfx
+**/*.p12
+**/*.ppk
+**/*.jks
+**/*.keystore
+**/id_rsa
+**/id_dsa
+**/id_ecdsa
+**/id_ed25519
+**/.netrc
+**/_netrc
+**/.pypirc
+**/secrets.json
+**/credentials.json
+**/service-account*.json
+**/.venv
+**/venv
+**/__pycache__
+**/*.py[cod]
+**/*.egg-info
+**/.pytest_cache
+**/.ruff_cache
+**/.mypy_cache
+**/.coverage
+**/htmlcov
+**/node_modules
+**/dist
+**/dist-ssr
+**/.vite
+**/coverage
+**/*.tsbuildinfo
+**/logs
+**/*.log
+**/npm-debug.log*
+**/yarn-debug.log*
+**/yarn-error.log*
+**/pnpm-debug.log*
+**/.tmp
+**/.screenshots
+/screenshots
+**/tmp-screenshots
+**/test-results
+**/playwright-report
+**/.data
+**/data
+**/uploads
+**/chroma
+**/.chroma
+**/chroma_db
+**/chromadb
+**/vector-store
+**/vector_store
+**/vector-index
+**/*.pdf
+**/*.docx
+**/*.db
+**/*.db-wal
+**/*.db-shm
+**/*.db-journal
+**/*.sqlite
+**/*.sqlite-wal
+**/*.sqlite-shm
+**/*.sqlite-journal
+**/*.sqlite3
+**/*.sqlite3-wal
+**/*.sqlite3-shm
+**/*.sqlite3-journal
+**/*.duckdb
+**/*.duckdb.wal
+**/*.faiss
+**/*.hnsw
+**/data_level0.bin
+**/link_lists.bin
+**/index_metadata.pickle

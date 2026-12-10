@@ -1,0 +1,61 @@
+# Enterprise AI Document Assistant — Docker Compose
+#
+# Two services: the FastAPI backend (api) and the Streamlit frontend (frontend).
+# - Relative build contexts (the repository root).
+# - Configurable host ports via environment variables (defaults: api 8000, frontend 8501).
+# - Internal service networking: frontend reaches backend as http://api:8000.
+# - Published ports bind to loopback. The optional .env is passed only to the backend.
+# - No hardcoded credentials, no privileged containers.
+#
+# ChromaDB (Milestone 2) runs EMBEDDED in the api service and persists to /app/.data/vector-store,
+# which is backed by the named volume `vector-data` mounted at /app/.data. The same volume also
+# holds Milestone 1 document storage (/app/.data/documents). See docs/architecture/overview.md and
+# ADR 0007. No external ChromaDB service is required.
+
+name: enterprise-ai-document-assistant
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    image: enterprise-ai-document-assistant-api:0.1.0
+    container_name: eaida-api
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      API_HOST: 0.0.0.0
+      API_PORT: "8000"
+      # Internal URL used by anything inside the compose network.
+      API_BASE_URL: http://api:8000
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    # Named volume backing /app/.data: holds Milestone 1 document storage and the Milestone 2
+    # embedded ChromaDB vector store (.data/vector-store). Survives `docker compose down`.
+    volumes:
+      - vector-data:/app/.data
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/frontend.Dockerfile
+    image: enterprise-ai-document-assistant-frontend:0.1.0
+    container_name: eaida-frontend
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      ASK_TIMEOUT_SECONDS: ${ASK_TIMEOUT_SECONDS:-180}
+      # Frontend talks to the backend over the internal service name.
+      API_BASE_URL: http://api:8000
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-8501}:8501"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  vector-data:

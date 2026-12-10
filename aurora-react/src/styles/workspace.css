@@ -1,0 +1,144 @@
+/* The shell provides the frame, the ribbon carries the light, and text sits on paper. */
+[data-aurora-workspace] {
+  --font-display: Georgia, "Times New Roman", serif;
+  --workspace-gutter: clamp(1.1rem, 4vw, 4.5rem);
+  --workspace-rule: color-mix(in srgb, var(--foreground) 19%, transparent);
+  --field-ink: #635998;
+  --field-light: #d4dcef;
+  --field-shadow: #8c83b2;
+  --reading-paper: var(--surface);
+  --floating-surface: linear-gradient(138deg, var(--surface), var(--surface-raised));
+  --frame-radius: 1.35rem;
+  --navigation-time: 220ms;
+  --workspace-ease: cubic-bezier(.2,.72,.28,1);
+}
+.dark [data-aurora-workspace] {
+  --field-ink: #a4a2f0;
+  --field-light: #34486d;
+  --field-shadow: #494071;
+  --reading-paper: #101320;
+}
+.app-shell .brand-name { font: 600 1.85rem/.98 var(--font-display); letter-spacing: -.065em; }
+.app-shell .brand-detail { font-size: .72rem; letter-spacing: .02em; }
+.app-shell .brand .ribbon-mark { border-radius: 50%; }
+.app-shell .sidebar-top { padding-block: .55rem 1.15rem; border-bottom: 1px solid var(--workspace-rule); }
+.app-shell .sidebar-content { padding-inline: 1rem; }
+.app-shell .sidebar-content.is-collapsed { padding-inline: .52rem; }
+.app-shell .sidebar-section-label { font-size: .8rem; font-weight: 550; }
+.app-shell .topbar-title { font-weight: 550; }
+.app-shell .topbar { min-height: 3.9rem; }
+.app-shell .index-indicator { border-radius: .55rem; font-variant-numeric: tabular-nums; }
+.app-shell .workspace-main { position: relative; background: var(--background); }
+@media (min-width: 768px) {
+  .app-shell { padding: .55rem .55rem .55rem 0; background: var(--sidebar); }
+  .app-shell .workspace { overflow: hidden; border: 1px solid var(--workspace-rule); border-radius: var(--frame-radius); }
+  .app-shell .desktop-sidebar { border: 0; box-shadow: none; }
+  .app-shell .topbar { padding-inline: 1.2rem; }
+}
+.app-shell .aurora-chat .welcome { width: min(calc(100% - 2 * var(--workspace-gutter)), 69rem); gap: 1.45rem; padding-block: clamp(1.7rem,5vh,4rem); }
+.app-shell .workspace-main { container-type: inline-size; }
+.ribbon-toggle.button { position: absolute; bottom: .25rem; right: 0; z-index: 2; border: 1px solid var(--workspace-rule); border-radius: 50%; color: var(--muted); }
+.welcome-scene { position: relative; isolation: isolate; display: grid; grid-template-columns: 1fr 1.12fr; align-items: center; }
+.app-shell .welcome-intro { grid-area: 1 / 1; z-index: 1; text-align: start; margin: 0; }
+.app-shell .aurora-chat .welcome h1, .app-shell .section-heading h1 {
+  font-family: var(--font-display); font-weight: 400; letter-spacing: -.065em; line-height: .99;
+}
+.app-shell .aurora-chat .welcome h1 { font-size: clamp(3.4rem,5.8vw,6rem); max-width: 9ch; text-wrap: normal; }
+.app-shell .aurora-chat .welcome h1 span { color: var(--foreground); background: none; -webkit-text-fill-color: currentColor; }
+.app-shell .welcome-intro p { margin: 1.15rem 0 0; max-width: 31ch; font-size: 1rem; }
+.ribbon-field { aspect-ratio: 1.48; overflow: hidden; isolation: isolate; position: relative; margin: 0; min-width: 0; }
+.welcome-scene > .ribbon-field { grid-area: 1 / 2; width: 112%; justify-self: center; }
+.ribbon-field .field-contours { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--field-ink); opacity: .64; mask-image: radial-gradient(ellipse, black 27%, transparent 72%); }
+.ribbon-field .lab-orb { position: relative; z-index: 1; width: 101%; }
+.app-shell .ribbon-field::before, .app-shell .ribbon-field::after { content: none; }
+.app-shell .ribbon-field .chat-atmosphere { inset: 0; opacity: .82; background:
+  radial-gradient(ellipse 33% 6% at 51% 79%, var(--field-shadow), transparent 94%),
+  radial-gradient(ellipse 50% 38% at 56% 49%, var(--field-light), transparent 96%); }
+.app-shell .aurora-chat.chat-empty { background: radial-gradient(ellipse at 83% 29%, color-mix(in srgb, var(--field-light) 53%, transparent), transparent 58%), var(--background); }
+.app-shell .aurora-chat .composer { border-radius: var(--frame-radius); padding: .85rem 1rem; }
+.app-shell .welcome > .composer textarea { min-height: 3.4rem; font-size: 1.12rem; }
+.app-shell .aurora-chat .suggestions { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1rem; }
+.app-shell .aurora-chat .suggestions button { align-items: flex-start; position: relative; flex-direction: column; gap: .6rem; padding: .85rem .15rem; border: 0; border-top: 1px solid var(--workspace-rule); border-radius: 0; box-shadow: none; background: transparent; }
+.app-shell .aurora-chat .suggestions button:hover { border-color: var(--accent); }
+.app-shell .aurora-chat .suggestion-icon { width: auto; height: auto; background: none; box-shadow: none; }
+.app-shell .suggestions .suggestion-arrow { position: absolute; right: .2rem; top: .95rem; }
+.app-shell .suggestion-copy { gap: .22rem; }
+.app-shell .suggestion-copy strong { font-size: .92rem; }
+.app-shell .suggestion-copy > span { font-size: .8rem; }
+.app-shell .chat-presence { background: var(--reading-paper); }
+.app-shell .message-viewport { background: var(--reading-paper); }
+.app-shell .assistant-body { min-width: 0; }
+.app-shell .assistant-name { color: var(--accent); letter-spacing: .015em; }
+.app-shell .markdown :is(h1,h2,h3) { font-family: var(--font-display); font-weight: 500; line-height: 1.25; letter-spacing: -.03em; }
+.app-shell .markdown h2 { font-size: 1.65rem; }
+.app-shell .user-bubble { border-inline-start: 3px solid var(--accent); border-radius: .8rem .8rem .2rem .8rem; }
+.app-shell .code-header { font: .78rem/1.4 var(--font-code); }
+.app-shell .sources { border-inline-start: 2px solid var(--accent); }
+.app-shell .composer-dock { background: var(--background); }
+.app-shell .page-scroll { background: radial-gradient(ellipse at 92% 0%, color-mix(in srgb,var(--field-light) 36%, transparent), transparent 48%), var(--background); }
+.app-shell .section-page { width: min(calc(100% - 2 * var(--workspace-gutter)),73rem); }
+.app-shell .section-heading { border-bottom: 1px solid var(--workspace-rule); padding-bottom: 1.6rem; }
+.app-shell .section-heading h1 { font-size: clamp(3rem,5.4vw,5.1rem); }
+.app-shell .section-heading p { max-width: 55ch; }
+.document-workspace { display: grid; gap: 1.7rem; }
+.document-workspace .library-section { margin: 0; min-width: 0; }
+.document-workspace .upload-form { min-width: 0; flex-wrap: wrap; background: var(--floating-surface); padding: 1.4rem; border-radius: var(--frame-radius); box-shadow: var(--shadow); }
+.document-workspace .upload-content { flex-basis: calc(100% - 4rem); }
+.document-workspace .upload-form > button { margin-left: 3.98rem; }
+.app-shell .library-state { background: var(--reading-paper); padding: 1.4rem; border-block: 1px solid var(--line); border-radius: 0; }
+.app-shell .library-count { font-variant-numeric: tabular-nums; }
+@media (min-width: 1200px) {
+  .document-workspace { grid-template-columns: minmax(0,1fr) minmax(18rem,.73fr); align-items: start; }
+  .document-workspace .upload-form { grid-column: 2; grid-row: 1 / span 2; }
+  .document-workspace .library-section { grid-column: 1; }
+}
+.app-shell .settings-section { display: grid; grid-template-columns: minmax(9rem,.68fr) minmax(0,1.5fr); gap: .75rem 2rem; padding-block: 1.3rem; margin: 0; border: 0; border-bottom: 1px solid var(--workspace-rule); align-items: start; }
+.settings-section > :not(h2) { grid-column: 2; justify-self: start; }
+.app-shell .theme-options { width: 100%; margin: 0; gap: .7rem; }
+.app-shell .theme-options label { position: relative; flex: 1; min-width: 0; padding: .35rem; display: grid; gap: .4rem; }
+.theme-options input { position: absolute; right: .65rem; bottom: .7rem; }
+.theme-options label:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-preview { display: block; height: 3.7rem; position: relative; overflow: hidden; border: 1px solid var(--line-strong); border-radius: .35rem; background: #eae9ee; }
+.theme-preview[data-theme="dark"] { background: #181827; }
+.theme-preview[data-theme="system"] { background: linear-gradient(110deg,#eeedf2 50%,#232234 50%); }
+.theme-preview i { position: absolute; inset: 0 77% 0 0; background: #88859b40; border-right: 1px solid #88859b70; }
+.theme-preview b { position: absolute; inset: 20% 12% 16% 33%; border-top: 3px solid #9187ba; border-bottom: 1px solid #9187ba; }
+.theme-caption { display: inline-flex; align-items: center; gap: .35rem; padding: .1rem .25rem; font-size: .85rem; }
+.app-shell .feature-empty { display: grid; grid-template-columns: 1fr 1fr; align-items: center; border: 0; }
+.feature-empty .ribbon-field { --orb-state-light: var(--accent); --orb-state-bloom: .3; --orb-state-sheen: .2; width: 100%; }
+.agents-description h2 { font-family: var(--font-display); font-size: 2rem; }
+.agents-description p { margin-block: .75rem; }
+.drawer, .dialog { overscroll-behavior: contain; }
+@media (prefers-reduced-motion: no-preference) {
+  .section-page, .chat-presence { animation: workspace-enter var(--navigation-time) var(--workspace-ease) both; }
+  .sources[open] > :not(summary) { animation: workspace-enter 160ms ease-out; }
+  @keyframes workspace-enter { from { opacity: .55; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+}
+@media (max-width: 1050px) {
+  .app-shell .aurora-chat .suggestions { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .app-shell .aurora-chat .suggestions button { flex-direction: row; align-items: center; padding-right: 1.4rem; }
+}
+@media (max-width: 850px) {
+  .app-shell .settings-section { grid-template-columns: 1fr; gap: .45rem; }
+  .settings-section > :not(h2) { grid-column: 1; }
+}
+@container (max-width: 40rem) {
+  .ribbon-toggle.button { top: .5rem; bottom: auto; }
+
+  .welcome-scene { grid-template-columns: 1fr; }
+  .welcome-scene > .ribbon-field { grid-area: auto; width: min(100%,26rem); aspect-ratio: 1.9; }
+  .app-shell .welcome-intro { grid-area: auto; }
+  .app-shell .aurora-chat .welcome h1 { font-size: clamp(2.65rem,9.5vw,3.45rem); max-width: none; }
+  .app-shell .welcome-intro p { margin-top: .65rem; max-width: 36ch; }
+  .app-shell .aurora-chat .welcome { padding-block: 1rem 2rem; gap: 1.05rem; }
+  .app-shell .aurora-chat .suggestions { gap: 0 .75rem; }
+  .app-shell .aurora-chat .suggestions button { padding-block: .65rem; padding-right: 0; }
+  .app-shell .suggestions .suggestion-arrow { display: none; }
+  .app-shell .feature-empty { grid-template-columns: 1fr; }
+  .app-shell .feature-empty .ribbon-field { max-width: 24rem; }
+  .app-shell .theme-options { gap: .4rem; }
+  .theme-caption svg { display: none; }
+}
+@media (pointer: coarse) {
+  .app-shell :is(.button-icon,.history-menu.button), .drawer :is(.button-icon,.history-menu.button) { min-width: 44px; min-height: 44px; }
+}

@@ -1,0 +1,218 @@
+/* The production shell and the lab use the same light materials. The lab keeps
+   its own theme selector so it can preview either mode independently. */
+html:not(.dark) :is(.app-shell, .drawer),
+:where(.design-lab, .lab-portal)[data-lab-theme="light"] {
+  --pearl-white: #f8f8fa;
+  --pearl-ivory: #fcfbfa;
+  --pearl-silver: #eef0f3;
+  --pearl-line: #d8dce5;
+  --pearl-edge: #bcc3d2;
+  --pearl-ink: #1e2035;
+  --pearl-muted: #4e566a;
+  --pearl-indigo: #4836a0;
+  --pearl-tint: #ede9f8;
+  --pearl-sheen: #ffffffed;
+  --pearl-shell:
+    radial-gradient(ellipse 105% 31rem at 4% -4%, #fff 10%, transparent 84%),
+    linear-gradient(117deg, #f9f9f9 6%, #ebedf1 80%, #f5f6f8);
+  --pearl-top:
+    linear-gradient(173deg, #ffffffed, #f1f2f5cf),
+    linear-gradient(90deg, #f9f8fa, #e7ebf2 74%, #fdfcfa);
+  --pearl-stage:
+    radial-gradient(ellipse 37rem 23rem at 65% 18%, #c8d7eb90, transparent 75%),
+    radial-gradient(ellipse 40rem 24rem at 38% 33%, #d6cce55c, transparent 80%),
+    linear-gradient(154deg, #fdfcfa 4%, transparent 50%, #e6e9ee 91%),
+    linear-gradient(180deg, #edf0f5, #f9f8f7 61%, #f4f4f5);
+  --pearl-card: linear-gradient(151deg, #ffffffed, #f8f8fae8 54%, #e9ecf2ea);
+  --pearl-lift: 0 16px 30px -17px #3f445858, 0 5px 11px -5px #4a4a6930;
+  --pearl-card-lift: 0 6px 13px -9px #33395061, inset 0 1px 0 #fff;
+  --pearl-polish: inset 0 1px 0 #fff, inset 0 0 0 2px #ffffff58;
+  --pearl-nav: linear-gradient(115deg, #e2daf6da, #f8f6fded 65%, #e7ebf5e6);
+}
+
+html:not(.dark) .aurora-chat,
+.design-lab[data-lab-theme="light"] .lab-body {
+  --pearl-scatter:
+    radial-gradient(ellipse 40% 10% at 50% 79%, #5c508239 4%, #78689d26 37%, transparent 98%),
+    radial-gradient(ellipse 48% 36% at 53% 45%, #ffffffd9 5%, #ffffff76 46%, transparent 93%),
+    radial-gradient(ellipse 37% 38% at 65% 45%, #a9c8ea6b 12%, transparent 90%),
+    radial-gradient(ellipse 40% 35% at 38% 61%, color-mix(in srgb, var(--orb-state-light) 29%, transparent), transparent 93%);
+  --pearl-glass:
+    radial-gradient(ellipse 56% 96% at 9% 0%, #fff, transparent 86%),
+    radial-gradient(ellipse 80% 143% at 94% 0%, color-mix(in srgb, var(--orb-state-light) 13%, transparent), transparent 78%),
+    linear-gradient(157deg, #eff0f5e8, #fffffff2 62%, #e8ebf2e8);
+}
+
+/* All production routes share the light workspace palette. */
+html:not(.dark) [data-aurora-workspace="true"] {
+  --background: var(--pearl-white);
+  --surface: var(--pearl-ivory);
+  --surface-raised: #f0f1f5;
+  --sidebar: #f2f3f5;
+  --panel: var(--pearl-silver);
+  --line: var(--pearl-line);
+  --line-strong: var(--pearl-edge);
+  --foreground: var(--pearl-ink);
+  --muted: var(--pearl-muted);
+  --accent: var(--pearl-indigo);
+  --accent-hover: #38277f;
+  --accent-soft: var(--pearl-tint);
+  --primary: #44318f;
+  --primary-hover: #33226e;
+  --aurora-sheen: var(--pearl-sheen);
+  --aurora-grid: #53417f58;
+  --aurora-send-edge: #6851b3;
+  --shadow-lg: var(--pearl-lift);
+}
+
+html:not(.dark) :is(.desktop-sidebar, .drawer),
+.design-lab[data-lab-theme="light"] .lab-sidebar,
+.lab-drawer[data-lab-theme="light"] {
+  background: var(--pearl-shell);
+  border-color: var(--pearl-edge);
+  box-shadow: var(--pearl-polish), 9px 0 22px -22px #30364d99;
+}
+html:not(.dark) .desktop-sidebar { position: relative; z-index: 1; }
+html:not(.dark) [data-aurora-workspace="true"] .sidebar-content { background: none; }
+
+html:not(.dark) .topbar,
+.design-lab[data-lab-theme="light"] .lab-top {
+  position: relative;
+  z-index: 1;
+  background: var(--pearl-top);
+  border-color: var(--pearl-line);
+  box-shadow: inset 0 1px 0 #fff, 0 3px 10px -8px #3b425983;
+}
+
+html:not(.dark) :is(.app-shell, .drawer) :is(.index-indicator, .ribbon-mark, .new-chat.button),
+:where(.design-lab, .lab-portal)[data-lab-theme="light"] :is(.lab-brand-icon, .lab-new-chat, .lab-theme-switch) {
+  background: var(--pearl-card);
+  box-shadow: var(--pearl-card-lift);
+  border-color: var(--pearl-edge);
+}
+html:not(.dark) :is(.app-shell, .drawer) .new-chat.button { color: var(--pearl-ink); }
+
+html:not(.dark) :is(.app-shell, .drawer) .sidebar-link[aria-current="page"],
+.design-lab[data-lab-theme="light"] .lab-nav a[aria-current="page"],
+.lab-drawer[data-lab-theme="light"] .lab-nav a[aria-current="page"] {
+  background: var(--pearl-nav);
+  color: var(--pearl-indigo);
+  box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px #8472ba35, 0 4px 10px -8px #5439ab70;
+}
+html:not(.dark) .sidebar-link[aria-current="page"]::before {
+  box-shadow: 2px 0 6px #6c54bd55;
+}
+html:not(.dark) :is(.app-shell, .drawer) .history-active {
+  background: #e4e7efa6;
+  box-shadow: inset 0 1px 0 #ffffffa6;
+}
+html:not(.dark) :is(.app-shell, .drawer) :is(.new-chat.button, .sidebar-link:not([aria-current])):hover {
+  background: #e8e9f0;
+}
+html:not(.dark) :is(.app-shell, .drawer) :is(.new-chat.button, .sidebar-link):active {
+  background: #e1e2ec;
+  box-shadow: inset 0 1px 3px #46405f23;
+}
+
+html:not(.dark) .aurora-chat.chat-empty,
+.design-lab[data-lab-theme="light"] .lab-workspace { background: var(--pearl-stage); }
+.design-lab[data-lab-theme="light"] .lab-atmosphere {
+  background: var(--pearl-scatter);
+  inset: -12% -13% -11%;
+}
+.design-lab[data-lab-theme="light"] .lab-orb-stage::before {
+  /* Leave the center clear and let the grain fall off at the edges. */
+  mask-image: radial-gradient(ellipse 58% 46% at 50% 59%, transparent 29%, #000 73%, transparent 99%);
+}
+.design-lab[data-lab-theme="light"] .lab-orb-stage::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -4% -15% 0;
+  background:
+    radial-gradient(ellipse 43% 42% at 49% 57%, transparent 85%, #ffffffb0 92%, #d1d6e73d 95%, transparent 100%),
+    radial-gradient(ellipse 52% 47% at 53% 49%, transparent 90%, #ffffff73 95%, transparent 100%);
+  mask-image: radial-gradient(ellipse 56% 49% at 47% 56%, #000 38%, #0009 72%, transparent 100%);
+}
+
+html:not(.dark) .aurora-chat .welcome h1 span,
+.design-lab[data-lab-theme="light"] .lab-headline h1 span {
+  background: linear-gradient(107deg, #302260, #503a9d 53%, #3b5786);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+html:not(.dark) .aurora-chat .composer,
+.design-lab[data-lab-theme="light"] .lab-composer {
+  background: var(--pearl-glass) var(--pearl-white);
+  box-shadow: var(--pearl-lift), var(--pearl-polish);
+}
+html:not(.dark) .aurora-chat .composer:focus-within,
+.design-lab[data-lab-theme="light"] .lab-composer:focus-within {
+  box-shadow: 0 0 0 2px #7963ba26, 0 8px 22px -14px #4b31a09c, var(--pearl-lift), var(--pearl-polish);
+}
+@supports (backdrop-filter: blur(5px)) {
+  /* The only blur is on the welcome composer's bounded rectangle. */
+  @media (min-width: 768px) and (forced-colors: none) {
+    html:not(.dark) .chat-empty .composer,
+    .design-lab[data-lab-theme="light"] .lab-composer {
+      background-color: transparent;
+      backdrop-filter: blur(5px);
+    }
+  }
+}
+
+html:not(.dark) .aurora-chat .send-button.button:enabled,
+.design-lab[data-lab-theme="light"] .lab-send:enabled {
+  box-shadow: inset 0 1px 0 #eee7ff67, 0 4px 8px -3px #46369783;
+}
+html:not(.dark) .aurora-chat .send-button.button:disabled,
+.design-lab[data-lab-theme="light"] .lab-send:disabled {
+  background: linear-gradient(145deg, #f9f9fb, #e8ebf1);
+  box-shadow: inset 0 1px 0 #fff;
+}
+
+.design-lab[data-lab-theme="light"] :is(.lab-suggestion, .lab-controls, .lab-feedback) {
+  background: var(--pearl-card);
+  box-shadow: var(--pearl-card-lift);
+}
+html:not(.dark) .aurora-chat[data-aurora-motion="true"] .suggestions button {
+  transition: border-color var(--lab-fast), box-shadow var(--lab-standard), transform var(--lab-standard) var(--lab-ease);
+}
+.design-lab[data-lab-theme="light"] .lab-suggestion-icon {
+  background: linear-gradient(146deg, #f4f0fb, #e5e2f2);
+  box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px #55408019;
+}
+@media (hover: hover) {
+  .design-lab[data-lab-theme="light"] .lab-suggestion:hover {
+    background: linear-gradient(150deg, #fff, #f1eff8);
+    border-color: #aaa0cc;
+    box-shadow: 0 10px 17px -12px #4a388e9e, var(--pearl-polish);
+  }
+}
+.design-lab[data-lab-theme="light"] .lab-suggestion:active {
+  box-shadow: inset 0 2px 4px #4b396020;
+}
+
+/* Keep the reading plane opaque. Ambient color stays on the welcome scene and chrome. */
+html:not(.dark) .aurora-chat .message-viewport { background: var(--pearl-ivory); }
+html:not(.dark) .aurora-chat :is(.chat-presence, .composer-dock) { background: var(--pearl-top); }
+html:not(.dark) .aurora-chat :is(.code-block, .sources) {
+  box-shadow: 0 2px 6px -5px #31394f55;
+}
+
+@media (max-width: 767px) {
+  .design-lab[data-lab-theme="light"] .lab-atmosphere { inset-inline: -4%; }
+  .design-lab[data-lab-theme="light"] .lab-orb-stage::after { inset-inline: -7%; }
+}
+@media (forced-colors: active) {
+  html:not(.dark) .aurora-chat .welcome h1 span,
+  .design-lab[data-lab-theme="light"] .lab-headline h1 span {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+  html:not(.dark) .sidebar-link[aria-current="page"],
+  .design-lab[data-lab-theme="light"] .lab-nav a[aria-current="page"],
+  .lab-drawer[data-lab-theme="light"] .lab-nav a[aria-current="page"] { outline: 1px solid Highlight; outline-offset: -1px; }
+  .design-lab[data-lab-theme="light"] .lab-composer:focus-within { outline: 2px solid Highlight; outline-offset: 2px; }
+}
